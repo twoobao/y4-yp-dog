@@ -1,0 +1,307 @@
+:root {
+  /* SVG icon sources (relative to site root in dev/build) */
+  --svg-icon-mic: url("/svg icon/Property 1=mic.svg");
+  --svg-icon-photo-camera: url(
+    "/svg icon/Property 1=photo_camera_48dp_C9CBE0_FILL0_wght400_GRAD0_opsz48 1.svg"
+  );
+  --svg-icon-arrow-back: url(
+    "/svg icon/Property 1=arrow_back_48dp_634811_FILL0_wght400_GRAD0_opsz48 1.svg"
+  );
+  --svg-icon-arrow-drop-up: url(
+    "/svg icon/Property 1=arrow_drop_up_48dp_C9CBE0_FILL0_wght400_GRAD0_opsz48 1.svg"
+  );
+
+  --BrandcolorRegularyellow: #ecd068;
+  --Emergencyred: #ea663f;
+  --Safegreen: #7fb79d;
+  --Texthiereacy1: #242424;
+  --Texthiereacy2: #525252;
+  --Texthiereacy3: #7a7a7a;
+  --Texthiereacy4: #b8b8b8;
+  --Texthiereacy5: #efebeb;
+  --BrandcolorSelectedyellow: #e4bb25;
+  --Backgroundcolor: #f3f3f3;
+  --mildemergency: #eb8440;
+
+  --text-on-brand: #ffffff;
+  --font-family-sans: Poppins, sans-serif;
+  --font-size-bodytext: 18px;
+  --font-size-heading: 48px;
+  --font-size-subheading: 24px;
+  --font-size-subbody: 12px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-lineheight-subbody: 18px;
+  --font-lineheight-bodytext: 27px;
+  --font-lineheight-subheading: 36px;
+  --font-lineheight-heading: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family-sans);
+  background: var(--Backgroundcolor);
+  color: var(--Texthiereacy1);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.preview-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 40px 120px;
+  max-width: 960px;
+}
+
+.design-group {
+  border: 1px solid var(--Texthiereacy4);
+  border-radius: 16px;
+  background: var(--text-on-brand);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(36, 36, 36, 0.06);
+}
+
+/* Tall card: allow full behaviour trend (folder tabs + dual charts) to show. */
+.design-group--behaviour-preview {
+  overflow: visible;
+}
+
+.design-group__body--behaviour-preview {
+  min-height: 0;
+  overflow: visible;
+  padding-bottom: 40px;
+}
+
+.design-group__row--behaviour {
+  align-items: flex-start;
+}
+
+.design-group__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--Texthiereacy5);
+  background: var(--Texthiereacy5);
+}
+
+.design-group__title {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-bold);
+  color: var(--Texthiereacy1);
+}
+
+.design-group__meta {
+  margin: 6px 0 0;
+  font-size: var(--font-size-subbody);
+  font-weight: var(--font-weight-regular);
+  color: var(--Texthiereacy3);
+}
+
+.design-group__body {
+  padding: 24px;
+}
+
+.design-group__body--dark {
+  background: var(--Texthiereacy1);
+}
+
+.design-group__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/** Month view: keep horizontal scroll, hide the scrollbar (all major engines). */
+.month-h-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.month-h-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/** Recent album grid: scroll without visible scrollbar (Figma 96:1139 / 99:1230). */
+.gallery-recent-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gallery-recent-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/** Photo detail: horizontal snap between images (Figma 99:1344). */
+.gallery-photo-detail-carousel {
+  scroll-snap-type: x mandatory;
+}
+.gallery-photo-detail-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.design-group__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.design-group__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.design-group__label {
+  margin: 0;
+  font-size: var(--font-size-subbody);
+  font-weight: var(--font-weight-medium);
+  color: var(--Texthiereacy4);
+}
+
+.design-group__body--dark .design-group__label {
+  color: var(--Texthiereacy4);
+}
+
+/* —— Analytics cards (existing layout) —— */
+
+.analytics-card {
+  display: flex;
+  align-items: center;
+  width: 358px;
+}
+
+.analytics-card-content {
+  width: 281px;
+  height: 128px;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--text-on-brand);
+}
+
+.analytics-card-content--yellow {
+  background: var(--BrandcolorRegularyellow);
+}
+
+.analytics-card-content--red {
+  background: var(--Emergencyred);
+}
+
+.analytics-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-lineheight-heading);
+  transform: scale(0.57);
+  transform-origin: left top;
+  width: 250px;
+  color: var(--text-on-brand);
+}
+
+.analytics-subtitle {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-bodytext);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  color: var(--text-on-brand);
+}
+
+.analytics-action {
+  width: 77px;
+  height: 128px;
+  border-radius: 20px;
+  background: var(--BrandcolorRegularyellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analytics-arrow {
+  display: block;
+  width: 36px;
+  height: 36px;
+  transform: rotate(180deg);
+  background: var(--svg-icon-arrow-back) center / contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+
+/* —— Joystick (dpad + Button-based controls) —— */
+
+.joystick-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  width: max-content;
+}
+
+.dpad {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  padding: 10px;
+}
+
+.dpad-base {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--BrandcolorRegularyellow);
+}
+
+.dpad-center {
+  position: absolute;
+  top: 78px;
+  left: 78px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--Backgroundcolor);
+}
+
+.dpad-arrow {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: var(--svg-icon-arrow-drop-up) center / contain no-repeat;
+}
+
+.dpad-arrow--up {
+  top: 18px;
+  left: 89px;
+}
+
+.dpad-arrow--down {
+  top: 160px;
+  left: 89px;
+  transform: rotate(180deg);
+}
+
+.dpad-arrow--left {
+  top: 89px;
+  left: 24px;
+  transform: rotate(-90deg);
+}
+
+.dpad-arrow--right {
+  top: 89px;
+  left: 153px;
+  transform: rotate(90deg);
+}
